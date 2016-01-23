@@ -8,5 +8,7 @@ Forked starter code from the nn homepage. Made it run on GPU.
 
 Rewritten the code the way it is easier to tinker with now.
 
-## TBD
+## Tinkering with maxout layers
 #### 23 Jan 2016
+
+Implemented a linear maxout layer. The best result so far 27.89%. Not good.
