@@ -129,6 +129,31 @@ Indeed changing the network to deeper model improved its performance.
 
 I'll implemented the batch normalization layer and put it to the upper layers it my network. The first results are promising.
 
+#### Update 3
+Something like this takes too long to compute :(.
+
+	nn = compose(
+		conv2D(3, 128, 5),   # 30x30
+		conv2D(128, 128, 5), # 28x28
+		conv2D(128, 128, 5), # 26x26
+		conv2D(128, 128, 5), # 24x24
+		max_pool_2d(2),	     # 12x12
+		conv2D(128, 128, 5), # 10x10
+		max_pool_2d(2),		 # 5x5
+		flatten(),
+		xaffine(512, 512),
+		bnorm(512, 0.1),
+		relu(),
+		xaffine(512, 512),
+		bnorm(512, 0.1),
+		relu(),
+		xaffine(512, 10),
+		relu(),
+		softmax()
+		)
+
+And I have 21.95% with branch normalization : ).
+
 ## More processing power.
 #### 24 Jan 2016
 
