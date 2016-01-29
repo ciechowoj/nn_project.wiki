@@ -158,27 +158,27 @@ And I have 21.95% with branch normalization : ).
 
 #### Update #4
 
-nn = compose(
-	conv2D(3, 128, 3), 
-	relu(), 
-	max_pool_2d(2),
-	conv2D(128, 128, 3), 
-	relu(), 
-	max_pool_2d(2),
-	conv2D(128, 128, 3), 
-	relu(), 
-	max_pool_2d(2),
-	flatten(),
-	xaffine(512, 512),
-	bnorm(512, 0.1),
-	relu(),
-	xaffine(512, 512),
-	bnorm(512, 0.1),
-	relu(),
-	xaffine(512, 10),
-	relu(),
-	softmax()
-	)
+	nn = compose(
+		conv2D(3, 128, 3), 
+		relu(), 
+		max_pool_2d(2),
+		conv2D(128, 128, 3), 
+		relu(), 
+		max_pool_2d(2),
+		conv2D(128, 128, 3), 
+		relu(), 
+		max_pool_2d(2),
+		flatten(),
+		xaffine(512, 512),
+		bnorm(512, 0.1),
+		relu(),
+		xaffine(512, 512),
+		bnorm(512, 0.1),
+		relu(),
+		xaffine(512, 10),
+		relu(),
+		softmax()
+		)
 
 With above network I achieved test error of 17.04%, batch normalization speeds the learning twice.
 
