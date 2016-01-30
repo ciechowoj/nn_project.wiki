@@ -1,4 +1,4 @@
-**Current result 85%.**
+**Current result 85.35%.**
 
 ## ReLu.
 #### 30 Jan 2016
