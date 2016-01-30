@@ -58,6 +58,8 @@ I ran three tests over night and here are the results. The test 1 and test 2 are
 
 Test #1 reached test error rate 25.62% and test #2 reached 22.50%. So, clearly it is beneficial to have a additional layer of nonlinearity before max pooling (actually it works the same way if were taking additional 0 pixel beside the four pixels for max pooling). The networks have a dropout layer in them, but it doesn't seem to anything good. Maybe it doesn't work with batch normalization layer very good?
 
+Another network I trained it my so far my the best one, but with batch normalization layers added after convolutional layers. So far its score is 18.50% but I'll try to train it with less training rate a little more, usually it gives additional one or two percent.
+
 ## Overfitting.
 #### 29 Jan 2016
 
