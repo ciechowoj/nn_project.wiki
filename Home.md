@@ -1,5 +1,63 @@
 **Current result 85.35%.**
 
+## The good news and the bad news.
+#### 31 Jan 2016
+
+There are some good news: the deadline for project submission was extended and there are some bad news: the deadline for project submission was extended. Very smart move to make us to do something, indeed... :D
+
+But, whatever. I tested two more architectures and achieved better error rate, that is 14.50% one with maxout and one without. 
+
+	nn = compose(
+		conv2D(3, 128, 3),		# 31 x 31 
+		relu(), 
+		conv2D(128, 128, 3),	# 30 x 30
+		bnorm2D(128, 0.1),		
+		relu(), 
+		max_pool_2d(2),			# 15 x 15
+		conv2D(128, 128, 3),	# 14 x 14
+		bnorm2D(128, 0.1),		
+		relu(), 
+		max_pool_2d(2),
+		conv2D(128, 128, 5),
+		flatten(),
+		xaffine(512, 512),
+		bnorm(512, 0.1),
+		relu(),
+		xaffine(512, 512),
+		bnorm(512, 0.1),
+		relu(),
+		xaffine(512, 10),
+		relu(),
+		softmax()
+		)
+
+	nn = compose(
+		conv2D(3, 128, 3),		# 31 x 31 
+		relu(), 
+		conv2D(128, 128, 3),	# 30 x 30
+		bnorm2D(128, 0.1),		
+		relu(), 
+		max_pool_2d(2),			# 15 x 15
+		conv2D(128, 128, 3),	# 14 x 14
+		bnorm2D(128, 0.1),		
+		relu(), 
+		max_pool_2d(2),			# 7 x 7
+		conv2D(128, 128, 5),    # 5 x 5
+		flatten(),
+		xaffine(512, 512),
+		bnorm(512, 0.1),
+		relu(),
+		maxout(512, 512, 4),
+		xaffine(512, 10),
+		relu(),
+		softmax()
+		)
+
+The second layer (with maxtout) was slightly better (tenth of percent), but it was much more computationally expensive to train, if it goes about the clock times. However it was learning two times faster, if we measure time in epochs. So, at the end they were more or less equal.
+
+As I have more time to play with that networks, I'll try a one with the maxout layer that have more smaller sublayers instead of 4 big ones. The networks are not overfitting so badly as at the beginning, so maybe I sgoul make them slighly more powerful. But adding convolutional layers ins't way to go. Above the current state the learning process start to crawl, and I want to see some result in reasonable time. 
+
+
 ## ReLu.
 #### 30 Jan 2016
 
