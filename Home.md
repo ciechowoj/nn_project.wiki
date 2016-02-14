@@ -3,9 +3,7 @@
 ## The good news and the bad news.
 #### 31 Jan 2016
 
-There are some good news: the deadline for project submission was extended and there are some bad news: the deadline for project submission was extended. Very smart move to make us to do something, indeed... :D
-
-But, whatever. I tested two more architectures and achieved better error rate, that is 14.50% one with maxout and one without. 
+I tested two more architectures and achieved better error rate, that is 14.50% one with maxout and one without. 
 
 	nn = compose(
 		conv2D(3, 128, 3),		# 31 x 31 
